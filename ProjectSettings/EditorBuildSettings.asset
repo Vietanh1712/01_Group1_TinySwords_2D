@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Introduction.unity
     guid: 2455424d413669e4686ad25ad06014f9
   - enabled: 1
+    path: Assets/Scenes/Settings.unity
+    guid: 6fcd6f03f4e5b7648a7ca23694824c29
+  - enabled: 1
     path: Assets/Scenes/LevelSelect.unity
     guid: a5de87f757a56ea4d80c8646e16b8fd5
   - enabled: 1

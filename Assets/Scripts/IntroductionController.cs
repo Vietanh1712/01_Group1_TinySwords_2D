@@ -46,7 +46,7 @@ public class IntroductionController : MonoBehaviour
     public MenuSceneLoader loader;
 
     int currentPage;
-    AudioSource audioSource;
+    AudioSource sfxSource;
     AudioClip click;
 
     // Bat nhac nen menu va hien trang dau tien.
@@ -105,21 +105,23 @@ public class IntroductionController : MonoBehaviour
     }
 
     // MenuAudio chi phat nhac o scene menu cu, nen man nay tu phat nhac va tieng click.
+    // Nguon nhac (loop) va click tach rieng de SettingsApplier nhan dung theo nhac nen / hieu ung.
     void SetupAudio()
     {
-        audioSource = gameObject.AddComponent<AudioSource>();
+        sfxSource = gameObject.AddComponent<AudioSource>();
         click = Resources.Load<AudioClip>("MenuAudio/click");
         var bgm = Resources.Load<AudioClip>("MenuAudio/bgm");
         if (bgm == null) return;
-        audioSource.clip = bgm;
-        audioSource.loop = true;
-        audioSource.volume = MusicVolume;
-        audioSource.Play();
+        var musicSource = gameObject.AddComponent<AudioSource>();
+        musicSource.clip = bgm;
+        musicSource.loop = true;
+        musicSource.volume = MusicVolume;
+        musicSource.Play();
     }
 
     // Phat tieng click khi bam nut.
     void PlayClick()
     {
-        if (click != null) audioSource.PlayOneShot(click, ClickVolume);
+        if (click != null) sfxSource.PlayOneShot(click, ClickVolume);
     }
 }
