@@ -32,11 +32,20 @@ public class AudioManager : MonoBehaviour
     private void Start()
     {
         PlayMusic("Theme");
-        MusicVolume(MainMenuManager.Instance.bgmVolume);
-        SFXVolume(MainMenuManager.Instance.sfxVolume);
 
-        MainMenuManager.Instance.OnBGMVolumeChanged += MusicVolume;
-        MainMenuManager.Instance.OnSFXVolumeChanged += SFXVolume;
+        if (MainMenuManager.Instance != null)
+        {
+            MusicVolume(MainMenuManager.Instance.bgmVolume);
+            SFXVolume(MainMenuManager.Instance.sfxVolume);
+
+            MainMenuManager.Instance.OnBGMVolumeChanged += MusicVolume;
+            MainMenuManager.Instance.OnSFXVolumeChanged += SFXVolume;
+        }
+        else
+        {
+            MusicVolume(1f);
+            SFXVolume(1f);
+        }
     }
 
     public void PlayMusic(string name)
