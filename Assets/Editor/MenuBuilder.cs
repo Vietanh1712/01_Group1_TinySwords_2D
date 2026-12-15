@@ -19,7 +19,7 @@ public static class MenuBuilder
 
     static Font font;
 
-    [MenuItem("Tools/Tao Menu UI V5 EN")]
+    [MenuItem("Tools/Tao Menu UI V6")]
     static void Build()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -28,7 +28,8 @@ public static class MenuBuilder
             return;
 
         AssetDatabase.Refresh();
-        foreach (var n in new[] { "bg", "btn_green", "btn_wood", "btn_red", "panel", "paper" }) ImportSprite(n);
+        foreach (var n in new[] { "bg", "btn_green", "btn_wood", "btn_red", "panel", "paper",
+                "ui_title", "ui_btn_blue", "ui_btn_intro", "ui_btn_settings", "ui_btn_about", "ui_btn_red" }) ImportSprite(n);
         font = AssetDatabase.LoadAssetAtPath<Font>(Art + "VT323.ttf");
         if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         Directory.CreateDirectory(Scenes);
@@ -52,18 +53,37 @@ public static class MenuBuilder
     static void BuildMainMenu()
     {
         var loader = NewScene(out var root);
-        var banner = Box(root, "Banner", "panel", 0, 330, 900, 220);
-        Label(banner, "TINY SWORDS", 140, Gold, 0, 22, 860, 150);
-        Label(banner, "TOWER DEFENSE", 44, Cream, 0, -66, 860, 60);
+        var title = Box(root, "Title", "ui_title", 0, 352, 880, 336);
+        var t = Label(title, "TINY SWORDS", 124, Gold, 0, 28, 760, 130);
+        t.gameObject.AddComponent<Outline>().effectColor = new Color32(40, 22, 20, 255);
+        Label(title, "TOWER DEFENSE", 46, Ink, 0, -76, 360, 60, false);
 
-        LoadButton(root, loader, "START GAME", "btn_green", "LevelSelect", 0, 140, 560, 105);
-        LoadButton(root, loader, "INTRODUCTION", "btn_wood", "Introduction", 0, 20, 560, 100);
-        LoadButton(root, loader, "SETTINGS", "btn_wood", "Settings", 0, -95, 560, 100);
-        LoadButton(root, loader, "ABOUT US", "btn_wood", "AboutUs", 0, -210, 560, 100);
-        var quit = MakeButton(root, "QUIT GAME", "btn_red", 0, -340, 560, 100);
+        IconButton(root, loader, "START GAME", "ui_btn_blue", "LevelSelect", 0, 95, 588, 109);
+        IconButton(root, loader, "INTRODUCTION", "ui_btn_intro", "Introduction", 0, -15, 560, 104);
+        IconButton(root, loader, "SETTINGS", "ui_btn_settings", "Settings", 0, -122, 560, 104);
+        IconButton(root, loader, "ABOUT US", "ui_btn_about", "AboutUs", 0, -229, 560, 104);
+        var quit = IconButton(root, loader, "QUIT GAME", "ui_btn_red", null, 0, -336, 560, 104);
         UnityEventTools.AddPersistentListener(quit.onClick, loader.QuitGame);
         Watermark(root, "MainMenu");
         Save("MainMenu");
+    }
+
+    // Nut co icon ve san trong hinh: chu dich sang phai de tranh icon
+    static Button IconButton(Transform parent, MenuSceneLoader loader, string label, string sprite,
+                             string scene, float x, float y, float w, float h)
+    {
+        var box = Box(parent, "Button " + label, sprite, x, y, w, h);
+        var button = box.gameObject.AddComponent<Button>();
+        var colors = button.colors;
+        colors.normalColor = Color.white;
+        colors.highlightedColor = new Color(1f, 0.92f, 0.75f);
+        colors.selectedColor = Color.white;
+        colors.pressedColor = new Color(0.7f, 0.7f, 0.7f);
+        button.colors = colors;
+        var text = Label(box, label, 58, Cream, 38, 4, w - 140, h);
+        text.gameObject.AddComponent<Outline>().effectColor = new Color32(30, 18, 20, 255);
+        if (scene != null) UnityEventTools.AddStringPersistentListener(button.onClick, loader.LoadScene, scene);
+        return button;
     }
 
     static void BuildLevelSelect()
@@ -255,7 +275,7 @@ public static class MenuBuilder
         imp.textureCompression = TextureImporterCompression.Uncompressed;
         imp.mipmapEnabled = false;
         imp.spritePixelsPerUnit = 100;
-        imp.spriteBorder = name == "bg" ? Vector4.zero : new Vector4(6, 6, 6, 6);
+        imp.spriteBorder = (name == "bg" || name.StartsWith("ui_")) ? Vector4.zero : new Vector4(6, 6, 6, 6);
         imp.SaveAndReimport();
     }
 
@@ -291,7 +311,7 @@ public static class MenuBuilder
         if (sprite != null)
         {
             img.sprite = Load(sprite);
-            if (sprite != "bg")
+            if (sprite != "bg" && !sprite.StartsWith("ui_"))
             {
                 img.type = Image.Type.Sliced;
                 img.pixelsPerUnitMultiplier = 0.25f; // phong to vien pixel 4 lan
