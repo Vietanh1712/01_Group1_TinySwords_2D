@@ -52,8 +52,21 @@ public class EnemyHealthBar : MonoBehaviour
         // Root container for health bar
         barRoot = new GameObject("HealthBar_Root");
         barRoot.transform.SetParent(transform);
-        barRoot.transform.localPosition = offset;
-        barRoot.transform.localScale = Vector3.one;
+
+        bool isBoss = GetComponent<BossOrc>() != null;
+        if (isBoss)
+        {
+            // Boss_Orc is scaled 4x, so compensate local scale to keep the bar snug right above its head
+            float sx = Mathf.Max(0.01f, Mathf.Abs(transform.localScale.x));
+            float sy = Mathf.Max(0.01f, Mathf.Abs(transform.localScale.y));
+            barRoot.transform.localPosition = new Vector3(0f, 0.65f / sy, 0f);
+            barRoot.transform.localScale = new Vector3(1.8f / sx, 1.6f / sy, 1f);
+        }
+        else
+        {
+            barRoot.transform.localPosition = offset;
+            barRoot.transform.localScale = Vector3.one;
+        }
 
         // Background / Border bar
         GameObject bgObj = new GameObject("Bar_Background");
@@ -64,7 +77,7 @@ public class EnemyHealthBar : MonoBehaviour
         bgRenderer = bgObj.AddComponent<SpriteRenderer>();
         bgRenderer.sprite = solidSprite;
         bgRenderer.color = new Color(0.12f, 0.12f, 0.12f, 0.9f);
-        bgRenderer.sortingOrder = 15;
+        bgRenderer.sortingOrder = 25;
 
         // Inner Red background (underneath green fill)
         GameObject redBgObj = new GameObject("Bar_RedUnderlay");
@@ -75,7 +88,7 @@ public class EnemyHealthBar : MonoBehaviour
         SpriteRenderer redBgRenderer = redBgObj.AddComponent<SpriteRenderer>();
         redBgRenderer.sprite = solidSprite;
         redBgRenderer.color = new Color(0.6f, 0.1f, 0.1f, 0.9f);
-        redBgRenderer.sortingOrder = 16;
+        redBgRenderer.sortingOrder = 26;
 
         // Health Fill bar
         GameObject fillObj = new GameObject("Bar_Fill");
@@ -92,7 +105,7 @@ public class EnemyHealthBar : MonoBehaviour
         fillRenderer = fillQuad.AddComponent<SpriteRenderer>();
         fillRenderer.sprite = solidSprite;
         fillRenderer.color = new Color(0.2f, 0.95f, 0.35f, 1f);
-        fillRenderer.sortingOrder = 17;
+        fillRenderer.sortingOrder = 27;
     }
 
     public void UpdateHealth(float current, float max)

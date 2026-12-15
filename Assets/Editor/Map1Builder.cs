@@ -1,8 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
+using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
@@ -185,6 +188,12 @@ public static class Map1Builder
         ui.gameOverTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Sprites/End Game/GameOver.png");
         ui.winTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Sprites/End Game/YouWin.png");
         ui.playButtonTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Sprites/End Game/PlayButton.png");
+        ui.panelSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Menu/panel.png");
+        ui.paperSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Menu/paper.png");
+        ui.btnGreenSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Menu/btn_green.png");
+        ui.btnWoodSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Menu/btn_wood.png");
+        ui.btnRedSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Menu/btn_red.png");
+        ui.uiFont = AssetDatabase.LoadAssetAtPath<Font>("Assets/Art/Menu/VT323.ttf");
 
         // 10. AudioManager
         var audioObj = new GameObject("AudioManager");
@@ -261,52 +270,18 @@ public static class Map1Builder
             }
         }
 
-        // 13. Mandatory Canvas Scene Identifier Overlay
-        var canvasObj = new GameObject("Canvas_SceneIdentifier", typeof(Canvas), typeof(CanvasScaler));
-        var canvas = canvasObj.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 10;
-        var scaler = canvasObj.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920, 1080);
-        scaler.matchWidthOrHeight = 0.5f;
+        // 13. Shared GameplayHUDCanvas Prefab (Scene ID badge + PAUSE + BACK + Medieval Pause Menu)
+        var hudPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/UI/GameplayHUDCanvas.prefab");
+        if (hudPrefab != null)
+        {
+            var hudObj = (GameObject)PrefabUtility.InstantiatePrefab(hudPrefab);
+            hudObj.name = "GameplayHUDCanvas";
+        }
 
-        var badgeObj = new GameObject("SceneIdBadge", typeof(Image));
-        badgeObj.transform.SetParent(canvasObj.transform, false);
-        var badgeImg = badgeObj.GetComponent<Image>();
-        badgeImg.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Menu/panel.png");
-        badgeImg.type = Image.Type.Sliced;
-        badgeImg.pixelsPerUnitMultiplier = 0.35f;
-        badgeImg.color = new Color(1f, 1f, 1f, 0.92f);
-        badgeImg.raycastTarget = false;
-        var badgeRt = badgeImg.rectTransform;
-        badgeRt.anchorMin = Vector2.zero;
-        badgeRt.anchorMax = Vector2.zero;
-        badgeRt.pivot = Vector2.zero;
-        badgeRt.anchoredPosition = new Vector2(18f, 16f);
-        badgeRt.sizeDelta = new Vector2(410f, 62f);
-
-        var labelObj = new GameObject("SceneIdLabel", typeof(Text), typeof(Shadow), typeof(Outline));
-        labelObj.transform.SetParent(badgeObj.transform, false);
-        var txt = labelObj.GetComponent<Text>();
-        txt.text = "Group01_Map1_Project";
-        txt.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Art/Menu/VT323.ttf") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        txt.fontSize = 40;
-        txt.color = new Color(1f, 0.84f, 0.35f, 1f);
-        txt.alignment = TextAnchor.MiddleCenter;
-        txt.raycastTarget = false;
-        var rt = txt.rectTransform;
-        rt.anchorMin = Vector2.zero;
-        rt.anchorMax = Vector2.one;
-        rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.anchoredPosition = new Vector2(0f, 2f);
-        rt.sizeDelta = new Vector2(-24f, -8f);
-        var shadow = labelObj.GetComponent<Shadow>();
-        shadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
-        shadow.effectDistance = new Vector2(2f, -2f);
-        var outline = labelObj.GetComponent<Outline>();
-        outline.effectColor = new Color(0.12f, 0.07f, 0.04f, 0.95f);
-        outline.effectDistance = new Vector2(1.5f, -1.5f);
+        // EventSystem for UI button interaction
+        var esObj = new GameObject("EventSystem", typeof(EventSystem));
+        var inputModule = Type.GetType("UnityEngine.InputSystem.UI.InputSystemUIInputModule, Unity.InputSystem");
+        esObj.AddComponent(inputModule ?? typeof(StandaloneInputModule));
 
         EditorSceneManager.SaveScene(scene, ScenePath);
         EnsureSceneInBuildSettings(ScenePath);

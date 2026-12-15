@@ -137,7 +137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88e8755ea313d004990865bbc762f692, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
-  towerName: "Th\xE1p Sniper"
+  towerName: Sniper Tower
   cost: 300
   attackRange: 15
   fireRate: 0.5

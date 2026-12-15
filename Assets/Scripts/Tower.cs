@@ -4,7 +4,7 @@ using UnityEngine;
 public class Tower : MonoBehaviour
 {
     [Header("Tower Identity")]
-    public string towerName = "Tháp Cung";
+    public string towerName = "Arrow Tower";
     public int cost = 50;
 
     [Header("Combat Stats")]
