@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -12,19 +12,19 @@ public static class MenuBuilder
 {
     const string Scenes = "Assets/Scenes";
     const string Art = "Assets/Art/Menu/";
-    static readonly string[] Names = { "MainMenu", "LevelSelect", "AboutUs" };
+    static readonly string[] Names = { "MainMenu", "LevelSelect", "Introduction", "Settings", "AboutUs" };
     static readonly Color Gold = new Color32(255, 214, 90, 255);
     static readonly Color Cream = new Color32(250, 240, 214, 255);
     static readonly Color Ink = new Color32(62, 40, 28, 255);
 
     static Font font;
 
-    [MenuItem("Tools/Tao Menu UI MOI")]
+    [MenuItem("Tools/Tao Menu UI V5 EN")]
     static void Build()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-        if (Array.Exists(Names, n => File.Exists(PathOf(n))) && !EditorUtility.DisplayDialog("Ghi de?",
-                "Scene MainMenu / LevelSelect / AboutUs da co. Ghi de ca 3 scene?", "Ghi de", "Huy"))
+        if (Array.Exists(Names, n => File.Exists(PathOf(n))) && !EditorUtility.DisplayDialog("Overwrite?",
+                "Some menu scenes already exist. Overwrite all 5 scenes?", "Overwrite", "Cancel"))
             return;
 
         AssetDatabase.Refresh();
@@ -35,6 +35,8 @@ public static class MenuBuilder
 
         BuildMainMenu();
         BuildLevelSelect();
+        BuildIntroduction();
+        BuildSettings();
         BuildAboutUs();
 
         var list = new List<EditorBuildSettingsScene>();
@@ -50,41 +52,17 @@ public static class MenuBuilder
     static void BuildMainMenu()
     {
         var loader = NewScene(out var root);
-        var banner = Box(root, "Banner", "panel", 0, 300, 900, 240);
-        Label(banner, "TINY SWORDS", 140, Gold, 0, 25, 860, 150);
-        Label(banner, "TOWER DEFENSE", 44, Cream, 0, -68, 860, 60);
+        var banner = Box(root, "Banner", "panel", 0, 330, 900, 220);
+        Label(banner, "TINY SWORDS", 140, Gold, 0, 22, 860, 150);
+        Label(banner, "TOWER DEFENSE", 44, Cream, 0, -66, 860, 60);
 
-        LoadButton(root, loader, "BẮT ĐẦU CHƠI", "btn_green", "LevelSelect", 0, 70, 560, 120);
-        var guideButton = MakeButton(root, "HƯỚNG DẪN", "btn_wood", 0, -70, 560, 110);
-        LoadButton(root, loader, "VỀ CHÚNG TÔI", "btn_wood", "AboutUs", 0, -200, 560, 110);
-        var quit = MakeButton(root, "THOÁT GAME", "btn_red", 0, -330, 560, 110);
+        LoadButton(root, loader, "START GAME", "btn_green", "LevelSelect", 0, 140, 560, 105);
+        LoadButton(root, loader, "INTRODUCTION", "btn_wood", "Introduction", 0, 20, 560, 100);
+        LoadButton(root, loader, "SETTINGS", "btn_wood", "Settings", 0, -95, 560, 100);
+        LoadButton(root, loader, "ABOUT US", "btn_wood", "AboutUs", 0, -210, 560, 100);
+        var quit = MakeButton(root, "QUIT GAME", "btn_red", 0, -340, 560, 100);
         UnityEventTools.AddPersistentListener(quit.onClick, loader.QuitGame);
-
-        // Bang huong dan, mac dinh an
-        var guide = Box(root, "GuidePanel", null, 0, 0, 4000, 3000);
-        guide.GetComponent<Image>().color = new Color(0, 0, 0, 0.7f);
-        var panel = Box(guide, "Panel", "panel", 0, 0, 1500, 940);
-        Label(panel, "CẨM NANG CHIẾN THUẬT", 76, Gold, 0, 390, 1400, 100);
-        var paper = Box(panel, "Paper", "paper", 0, 15, 1380, 610);
-        var text = Label(paper,
-            "1. BẢO VỆ NHÀ CHÍNH\n" +
-            "Chặn quái tiếp cận Lâu Đài Xanh. Máu khởi đầu: 15 HP.\n\n" +
-            "2. BỐN LOẠI THÁP\n" +
-            "• Tháp Tên (50G): bắn nhanh, diệt quái cơ động\n" +
-            "• Tháp Độc (75G): làm chậm 45%\n" +
-            "• Tháp Lửa (100G): thiêu đốt, rút máu\n" +
-            "• Tháp Sniper (300G): chuyên diệt quái trâu và Boss\n\n" +
-            "3. NGÀY / ĐÊM VÀ BOSS\n" +
-            "Ban đêm tầm nhìn giảm, quái nhanh hơn 30%.\n" +
-            "Boss ở Wave 5 vào được nhà chính là thua ngay!\n\n" +
-            "4. ĐIỀU KHIỂN\n" +
-            "Chuột trái: chọn và xây tháp. Chuột phải: hủy. ESC: tạm dừng.",
-            38, Ink, 0, 0, 1300, 580, false);
-        text.alignment = TextAnchor.MiddleLeft;
-        var close = MakeButton(panel, "ĐÃ HIỂU", "btn_green", 0, -385, 420, 100);
-        UnityEventTools.AddBoolPersistentListener(guideButton.onClick, guide.gameObject.SetActive, true);
-        UnityEventTools.AddBoolPersistentListener(close.onClick, guide.gameObject.SetActive, false);
-        guide.gameObject.SetActive(false);
+        Watermark(root, "MainMenu");
         Save("MainMenu");
     }
 
@@ -92,11 +70,12 @@ public static class MenuBuilder
     {
         var loader = NewScene(out var root);
         var board = Box(root, "Board", "panel", 0, 0, 1720, 980);
-        Label(board, "CHỌN BẢN ĐỒ CHIẾN TRƯỜNG", 84, Gold, 0, 400, 1600, 110);
-        Card(board, loader, -540, "MAP 1", "Thung Lũng Xanh", "Thung lũng uốn lượn", 10, "Map 1");
-        Card(board, loader, 0, "MAP 2", "Đường Ziczac", "Mê cung quanh co", 15, "Map 2");
-        Card(board, loader, 540, "MAP 3", "Vòng Vây Pháo Đài", "Đường bao pháo đài", 20, "Map 3");
-        LoadButton(board, loader, "QUAY LẠI", "btn_wood", "MainMenu", 0, -400, 380, 100);
+        Label(board, "SELECT YOUR BATTLEFIELD", 84, Gold, 0, 400, 1600, 110);
+        Card(board, loader, -540, "MAP 1", "Green Valley", "Winding valley", 10, "Map 1");
+        Card(board, loader, 0, "MAP 2", "Zigzag Path", "Twisting maze", 15, "Map 2");
+        Card(board, loader, 540, "MAP 3", "Fortress Siege", "Perimeter road", 20, "Map 3");
+        LoadButton(board, loader, "BACK", "btn_wood", "MainMenu", 0, -400, 380, 100);
+        Watermark(root, "LevelSelect");
         Save("LevelSelect");
     }
 
@@ -106,21 +85,159 @@ public static class MenuBuilder
         var card = Box(parent, map, "paper", x, 0, 500, 660);
         Label(card, map, 80, Ink, 0, 250, 460, 90, false);
         Label(card, title, 48, new Color32(150, 60, 40, 255), 0, 165, 470, 60, false);
-        Label(card, "Địa hình:\n" + terrain + "\n\nSố đợt: 5 (" + enemies + " quái/đợt)\n\nTrùm cuối:\nĐại Tướng Orc",
+        Label(card, "Terrain:\n" + terrain + "\n\nWaves: 5 (" + enemies + " foes/wave)\n\nFinal boss:\nOrc Warlord",
               38, Ink, 0, -35, 440, 320, false);
-        LoadButton(card, loader, "VÀO TRẬN", "btn_green", scene, 0, -250, 420, 100);
+        LoadButton(card, loader, "BATTLE", "btn_green", scene, 0, -250, 420, 100);
+    }
+
+    static void BuildIntroduction()
+    {
+        var loader = NewScene(out var root);
+        var board = Box(root, "Board", "panel", 0, 0, 1780, 980);
+        Label(board, "INTRODUCTION", 84, Gold, 0, 410, 1600, 100);
+
+        Section(board, -430, 180, "STORY",
+            "The Blue Kingdom is the last stronghold against\n" +
+            "the Red Legion and the Orc Warlord. As Royal\n" +
+            "Commander, build towers, manage your gold and\n" +
+            "survive 5 waves to protect the Castle.");
+        Section(board, 430, 180, "HOW TO PLAY",
+            "Start with 250 gold. The Castle has 15 HP.\n" +
+            "Pick a tower on the HUD, then left-click a green\n" +
+            "tile to build. Right-click: cancel. ESC: pause.\n" +
+            "At night, enemies move 30% faster.");
+        Section(board, -430, -160, "TOWERS AND ENEMIES",
+            "Arrow 50G | Poison 75G, slows 45%\n" +
+            "Fire 100G, burns | Sniper 300G, boss killer\n" +
+            "Enemies: Warrior, Archer, Lancer, Monk\n" +
+            "Wave 5: Boss Orc. If it reaches you, you lose!");
+        Section(board, 430, -160, "SCORING",
+            "Defeated enemies give gold and score (Boss 500G).\n" +
+            "Final score counts: enemies defeated, boss bonus,\n" +
+            "remaining Castle HP and leftover gold.\n" +
+            "Clear all 5 waves to win.");
+
+        LoadButton(board, loader, "BACK", "btn_wood", "MainMenu", 0, -405, 380, 100);
+        Watermark(root, "Introduction");
+        Save("Introduction");
+    }
+
+    static void Section(Transform parent, float x, float y, string title, string body)
+    {
+        var paper = Box(parent, title, "paper", x, y, 840, 320);
+        Label(paper, title, 52, new Color32(150, 60, 40, 255), 0, 105, 780, 60, false);
+        Label(paper, body, 38, Ink, 0, -35, 800, 210, false);
+    }
+
+    static void BuildSettings()
+    {
+        var loader = NewScene(out var root);
+        var board = Box(root, "Board", "panel", 0, 0, 1300, 940);
+        Label(board, "SETTINGS", 90, Gold, 0, 375, 1200, 110);
+        var paper = Box(board, "Paper", "paper", 0, 5, 1160, 600);
+
+        var settings = new GameObject("Settings").AddComponent<MenuSettings>();
+        settings.musicSlider = MakeSlider(paper, "Music", 200, 0f);
+        settings.sfxSlider = MakeSlider(paper, "Sound effects", 70, 0f);
+        settings.brightnessSlider = MakeSlider(paper, "Brightness", -60, 0.4f);
+        settings.fullscreenToggle = MakeToggle(paper, "Fullscreen", -190);
+        UnityEventTools.AddPersistentListener(settings.musicSlider.onValueChanged, settings.SetMusic);
+        UnityEventTools.AddPersistentListener(settings.sfxSlider.onValueChanged, settings.SetSfx);
+        UnityEventTools.AddPersistentListener(settings.brightnessSlider.onValueChanged, settings.SetBrightness);
+        UnityEventTools.AddPersistentListener(settings.fullscreenToggle.onValueChanged, settings.SetFullscreen);
+
+        LoadButton(board, loader, "BACK", "btn_wood", "MainMenu", 0, -385, 380, 100);
+        Watermark(root, "Settings");
+        Save("Settings");
+    }
+
+    static Slider MakeSlider(Transform parent, string label, float y, float min)
+    {
+        Label(parent, label, 56, Ink, -330, y, 380, 70, false);
+        var bar = Box(parent, "Slider " + label, "panel", 190, y, 600, 48);
+        var slider = bar.gameObject.AddComponent<Slider>();
+
+        var fillArea = Area(bar, "Fill Area", 12);
+        var fill = Box(fillArea, "Fill", null, 0, 0, 0, 0).GetComponent<Image>();
+        fill.color = new Color32(90, 180, 90, 255);
+        fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
+
+        var handleArea = Area(bar, "Handle Area", 20);
+        var handle = Box(handleArea, "Handle", "btn_wood", 0, 0, 44, 0).GetComponent<Image>();
+        handle.rectTransform.sizeDelta = new Vector2(44, 30);
+
+        slider.fillRect = fill.rectTransform;
+        slider.handleRect = handle.rectTransform;
+        slider.targetGraphic = handle;
+        slider.minValue = min;
+        slider.maxValue = 1f;
+        slider.value = 1f;
+        return slider;
+    }
+
+    static Transform Area(Transform parent, string name, float padding)
+    {
+        var go = new GameObject(name, typeof(RectTransform));
+        go.transform.SetParent(parent, false);
+        var r = (RectTransform)go.transform;
+        r.anchorMin = Vector2.zero;
+        r.anchorMax = Vector2.one;
+        r.offsetMin = new Vector2(padding, 10);
+        r.offsetMax = new Vector2(-padding, -10);
+        return r;
+    }
+
+    static Toggle MakeToggle(Transform parent, string label, float y)
+    {
+        Label(parent, label, 56, Ink, -260, y, 520, 70, false);
+        var box = Box(parent, "Toggle " + label, "panel", -70 + 140, y, 80, 80);
+        var toggle = box.gameObject.AddComponent<Toggle>();
+        var check = Box(box, "Check", "btn_green", 0, 0, 48, 48).GetComponent<Image>();
+        toggle.targetGraphic = box.GetComponent<Image>();
+        toggle.graphic = check;
+        toggle.isOn = true;
+        return toggle;
     }
 
     static void BuildAboutUs()
     {
         var loader = NewScene(out var root);
-        var board = Box(root, "Board", "panel", 0, 0, 1300, 940);
-        Label(board, "VỀ CHÚNG TÔI", 90, Gold, 0, 375, 1200, 110);
-        var paper = Box(board, "Paper", "paper", 0, 10, 1160, 580);
-        Label(paper, "PRU213 - GROUP 1\n\nThành viên 1 - Vai trò\nThành viên 2 - Vai trò\n" +
-                     "Thành viên 3 - Vai trò\nThành viên 4 - Vai trò", 52, Ink, 0, 0, 1080, 520, false);
-        LoadButton(board, loader, "QUAY LẠI", "btn_wood", "MainMenu", 0, -375, 380, 100);
+        var board = Box(root, "Board", "panel", 0, 0, 1720, 960);
+        Label(board, "ABOUT US - GROUP 01", 84, Gold, 0, 385, 1600, 110);
+        var paper = Box(board, "Paper", "paper", 0, 5, 1600, 620);
+
+        string[][] rows =
+        {
+            new[] { "No.", "Student ID", "Full name", "Role in game" },
+            new[] { "1", "HE180927", "Trịnh Việt Anh", "Leader - Map 1" },
+            new[] { "2", "HE194698", "Đặng Thanh Phong", "Map 2" },
+            new[] { "3", "HE176117", "Đàm Tuấn Anh", "Map 3" },
+            new[] { "4", "HE160189", "Đỗ Xuân Trường Đức", "Intro, Settings, Result" },
+            new[] { "5", "HE160302", "Phạm Văn Cầu", "Map 4" },
+            new[] { "6", "HE161180", "Phạm Việt Hưng", "Map 5" },
+            new[] { "7", "HE194966", "Lương Thiên Ngân", "Menu, Level Select, About Us" },
+        };
+        float[] x = { -710, -545, -205, 385 };
+        float[] w = { 110, 220, 460, 700 };
+        for (int r = 0; r < rows.Length; r++)
+            for (int c = 0; c < 4; c++)
+                Label(paper, rows[r][c], r == 0 ? 50 : 46,
+                      r == 0 ? (Color)new Color32(150, 60, 40, 255) : Ink,
+                      x[c], 252 - r * 72, w[c], 70, false);
+
+        LoadButton(board, loader, "BACK", "btn_wood", "MainMenu", 0, -390, 380, 100);
+        Watermark(root, "AboutUs");
         Save("AboutUs");
+    }
+
+    // Nhan bat buoc o goc man hinh: [GroupName]_[SceneName]_Project
+    static void Watermark(Transform root, string scene)
+    {
+        var text = Label(root, "Group01_" + scene + "_Project", 34, Cream, 0, 0, 700, 50);
+        text.alignment = TextAnchor.LowerLeft;
+        var r = text.rectTransform;
+        r.anchorMin = r.anchorMax = r.pivot = Vector2.zero;
+        r.anchoredPosition = new Vector2(24, 16);
     }
 
     static string PathOf(string name) => Scenes + "/" + name + ".unity";
