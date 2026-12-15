@@ -5,8 +5,7 @@ using UnityEngine.UI;
 // Tu chay khi bam Play, khong can gan vao GameObject nao.
 public class MenuAudio : MonoBehaviour
 {
-    const float MusicVolume = 0.4f;
-    const float ClickVolume = 0.8f;
+    const float MusicScale = 0.5f;
 
     static MenuAudio instance;
     AudioSource music, sfx;
@@ -29,7 +28,8 @@ public class MenuAudio : MonoBehaviour
             instance.Setup();
         }
 
-        bool isMenu = scene.name == "MainMenu" || scene.name == "LevelSelect" || scene.name == "AboutUs";
+        bool isMenu = scene.name == "MainMenu" || scene.name == "LevelSelect" || scene.name == "AboutUs"
+            || scene.name == "Introduction" || scene.name == "Settings";
         if (!isMenu)
         {
             instance.music.Stop();
@@ -42,18 +42,23 @@ public class MenuAudio : MonoBehaviour
                 button.onClick.AddListener(instance.PlayClick);
     }
 
+    public static void RefreshVolume()
+    {
+        if (instance != null) instance.music.volume = MenuSettings.Music * MusicScale;
+    }
+
     void Setup()
     {
         music = gameObject.AddComponent<AudioSource>();
         music.clip = Resources.Load<AudioClip>("MenuAudio/bgm");
         music.loop = true;
-        music.volume = MusicVolume;
+        music.volume = MenuSettings.Music * MusicScale;
         sfx = gameObject.AddComponent<AudioSource>();
         click = Resources.Load<AudioClip>("MenuAudio/click");
     }
 
     void PlayClick()
     {
-        if (click != null) sfx.PlayOneShot(click, ClickVolume);
+        if (click != null) sfx.PlayOneShot(click, MenuSettings.Sfx);
     }
 }
