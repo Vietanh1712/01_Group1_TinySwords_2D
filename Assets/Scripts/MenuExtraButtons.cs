@@ -48,7 +48,9 @@ public static class MenuExtraButtons
     static void CreateButton(Button template, Transform canvas, string label, string scene, int index)
     {
         string name = "Button " + scene;
-        if (canvas.Find(name) != null) return;
+        for (int i = 0; i < canvas.childCount; i++)
+            if (string.Equals(canvas.GetChild(i).name, name, System.StringComparison.OrdinalIgnoreCase))
+                return;
 
         Button button = Object.Instantiate(template, canvas, false);
         button.name = name;
