@@ -2164,8 +2164,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.95, g: 0.78, b: 0.28, a: 0.585}
-  m_EffectDistance: {x: 1.5, y: -1.5}
+  m_EffectColor: {r: 0.95, g: 0.78, b: 0.28, a: 1}
+  m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 1
 --- !u!114 &406609707
 MonoBehaviour:
@@ -3013,7 +3013,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &949796925
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3445,7 +3445,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1211075971}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
   m_Name: 
@@ -3466,7 +3466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.98, g: 0.95, b: 0.86, a: 0.96}
+  m_Color: {r: 0.95, g: 0.78, b: 0.28, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3474,9 +3474,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 16
-    m_FontStyle: 1
+    m_Font: {fileID: 12800000, guid: 19fa7151320be4c4d9181b4be5ccdd9c, type: 3}
+    m_FontSize: 26
+    m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 40
@@ -3486,7 +3486,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Group 1_Level 3_TinySwords_2D
+  m_Text: Group01_Map3_Project
 --- !u!222 &1211075975
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4680,14 +4680,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7083ae6e6a514f75b859dc88f3b9a854, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CopyrightWatermarkUI
-  copyrightText: Group 1_Level 3_TinySwords_2D
+  copyrightText: Group01_Map3_Project
   corner: 1
   margin: {x: 18, y: 14}
-  fontSize: 16
+  fontSize: 26
+  fontStyle: 0
   sortingOrder: 100
-  backgroundColor: {r: 0.07, g: 0.09, b: 0.14, a: 0.8}
-  borderColor: {r: 0.95, g: 0.78, b: 0.28, a: 0.9}
-  textColor: {r: 0.98, g: 0.95, b: 0.86, a: 0.96}
+  backgroundColor: {r: 0.08, g: 0.09, b: 0.13, a: 0.94}
+  borderColor: {r: 0.95, g: 0.78, b: 0.28, a: 1}
+  textColor: {r: 0.95, g: 0.78, b: 0.28, a: 1}
   persistAcrossScenes: 0
 --- !u!4 &1958486827 stripped
 Transform:
