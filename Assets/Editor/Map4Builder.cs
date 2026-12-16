@@ -65,7 +65,6 @@ public static class Map4Builder
         CreateGameplaySystems(light2D);
         CreateEnvironment(pathCells, towerSlots, litMat);
         CreateGrid(bridgesRoot, castle.transform);
-        CreateSceneBadge();
         CreatePauseHud();
 
         cam.aspect = 16f / 9f;
@@ -507,16 +506,6 @@ public static class Map4Builder
         grid.UpdateTileBuildableStates();
     }
 
-    private static void CreateSceneBadge()
-    {
-        var hudPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/UI/GameplayHUDCanvas.prefab");
-        if (hudPrefab != null)
-        {
-            var hudObj = (GameObject)PrefabUtility.InstantiatePrefab(hudPrefab);
-            hudObj.name = "GameplayHUDCanvas";
-        }
-    }
-
     private static void CreatePauseHud()
     {
         var hudPrefab = LoadPrefab("Assets/Prefabs/UI/GameplayHUDCanvas.prefab");
@@ -524,15 +513,6 @@ public static class Map4Builder
 
         var hudObj = (GameObject)PrefabUtility.InstantiatePrefab(hudPrefab);
         hudObj.name = "GameplayHUDCanvas";
-
-        // Map 4 already has Canvas_SceneIdentifier. Drop the prefab badge so only Pause / Back / pause panel are added.
-        var badge = hudObj.transform.Find("SceneIdBadge");
-        if (badge != null)
-            Object.DestroyImmediate(badge.gameObject);
-
-        var overlay = hudObj.GetComponent<GameplayOverlayUI>();
-        if (overlay != null)
-            overlay.sceneIdLabel = null;
     }
 
     private static string ValidateLayout(Camera cam, List<Vector2> pathCells, List<Vector2> towerSlots, Transform[] waypoints)
