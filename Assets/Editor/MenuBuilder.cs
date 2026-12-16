@@ -258,14 +258,33 @@ public static class MenuBuilder
         Save("AboutUs");
     }
 
-    // Nhan bat buoc o goc man hinh: [GroupName]_[SceneName]_Project
+    // Nhan bat buoc o goc trai duoi co khung go dong bo voi GameplayHUDCanvas: Group01_[SceneName]_Project
     static void Watermark(Transform root, string scene)
     {
-        var text = Label(root, "Group01_" + scene + "_Project", 34, Cream, 0, 0, 700, 50);
-        text.alignment = TextAnchor.LowerLeft;
+        string content = "Group01_" + scene + "_Project";
+        float width = Mathf.Max(410f, content.Length * 18.5f + 40f);
+        var badge = Box(root, "SceneIdBadge", "panel", 0, 0, width, 62);
+        var badgeImg = badge.GetComponent<Image>();
+        badgeImg.pixelsPerUnitMultiplier = 0.35f;
+        badgeImg.color = new Color(1f, 1f, 1f, 0.92f);
+        badgeImg.raycastTarget = false;
+        var br = badgeImg.rectTransform;
+        br.anchorMin = br.anchorMax = br.pivot = Vector2.zero;
+        br.anchoredPosition = new Vector2(18, 16);
+
+        var text = Label(badge, content, 40, Gold, 0, 2, 0, 0, true);
+        text.name = "SceneIdLabel";
+        text.alignment = TextAnchor.MiddleCenter;
+        text.horizontalOverflow = HorizontalWrapMode.Overflow;
         var r = text.rectTransform;
-        r.anchorMin = r.anchorMax = r.pivot = Vector2.zero;
-        r.anchoredPosition = new Vector2(24, 16);
+        r.anchorMin = Vector2.zero;
+        r.anchorMax = Vector2.one;
+        r.pivot = new Vector2(0.5f, 0.5f);
+        r.anchoredPosition = new Vector2(0, 2);
+        r.sizeDelta = new Vector2(-24, -8);
+        var ol = text.gameObject.AddComponent<Outline>();
+        ol.effectColor = new Color(0.12f, 0.07f, 0.04f, 0.95f);
+        ol.effectDistance = new Vector2(1.5f, -1.5f);
     }
 
     static string PathOf(string name) => Scenes + "/" + name + ".unity";

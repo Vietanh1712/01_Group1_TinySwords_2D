@@ -8,7 +8,8 @@ public enum UIButtonAction
     GoBack,
     ResumeGame,
     RestartLevel,
-    LoadScene
+    LoadScene,
+    OpenSettings
 }
 
 /// <summary>
@@ -82,6 +83,11 @@ public class UIActionButton : MonoBehaviour
 
             case UIButtonAction.LoadScene:
                 LoadSceneSafe(targetSceneName);
+                break;
+
+            case UIButtonAction.OpenSettings:
+                if (GameplayOverlayUI.Instance != null)
+                    GameplayOverlayUI.Instance.OnSettingsClicked();
                 break;
         }
     }
