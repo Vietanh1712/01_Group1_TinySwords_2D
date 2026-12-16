@@ -465,6 +465,10 @@ public class TowerPlacementUI : MonoBehaviour
             {
                 pm.DeselectTower();
             }
+            else if (GameplayOverlayUI.Instance != null && GameplayOverlayUI.Instance.IsSettingsOpen)
+            {
+                GameplayOverlayUI.Instance.CloseSettingsPanel();
+            }
             else
             {
                 GameManager gm = GameManager.Instance;
