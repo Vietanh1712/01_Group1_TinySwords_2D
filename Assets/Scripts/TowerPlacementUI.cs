@@ -451,74 +451,7 @@ public class TowerPlacementUI : MonoBehaviour
             }
         }
 
-        // 3. END GAME OVERLAY (BIGGER & PERFECTLY CENTERED)
-        if (gm != null && gm.IsGameEnded)
-        {
-            // Fullscreen backdrop
-            Rect fullScreenRect = new Rect(0, 0, Screen.width, Screen.height);
-            activeUIRects.Add(fullScreenRect);
-            GUI.DrawTexture(fullScreenRect, dimBackdropTex);
-
-            float centerX = Screen.width * 0.5f;
-            float centerY = Screen.height * 0.5f;
-
-            if (gm.IsVictory)
-            {
-                // MASSIVE YOU WIN BANNER
-                float winW = 680f;
-                float winH = 320f;
-                float winX = centerX - winW * 0.5f;
-                float winY = centerY - winH * 0.5f - 55f;
-
-                if (winTexture != null)
-                {
-                    GUI.DrawTexture(new Rect(winX, winY, winW, winH), winTexture, ScaleMode.ScaleToFit);
-                }
-                else
-                {
-                    GUI.Label(new Rect(centerX - 250, winY, 500, 80), "🏆 <color=#55FF88><b>YOU WIN!</b></color>", endSubtitleStyle);
-                }
-            }
-            else if (gm.IsGameOver)
-            {
-                // MASSIVE GAME OVER BANNER
-                float goW = 600f;
-                float goH = 220f;
-                float goX = centerX - goW * 0.5f;
-                float goY = centerY - goH * 0.5f - 55f;
-
-                if (gameOverTexture != null)
-                {
-                    GUI.DrawTexture(new Rect(goX, goY, goW, goH), gameOverTexture, ScaleMode.ScaleToFit);
-                }
-                else
-                {
-                    GUI.Label(new Rect(centerX - 250, goY, 500, 80), "💀 <color=#FF4444><b>GAME OVER</b></color>", endSubtitleStyle);
-                }
-            }
-
-            // END GAME ACTION BUTTONS
-            float actionBtnW = 180f;
-            float actionBtnH = 46f;
-            float actionSpacing = 14f;
-
-            // Restart Button
-            Rect restartRect = new Rect(centerX - actionBtnW - actionSpacing * 0.5f, centerY + 80f, actionBtnW, actionBtnH);
-            activeUIRects.Add(restartRect);
-            if (GUI.Button(restartRect, "🔄  <b>PLAY AGAIN</b>", gameOverBtnStyle))
-            {
-                gm.RestartGame();
-            }
-
-            // Return to Main Menu Button
-            Rect menuBtnRect = new Rect(centerX + actionSpacing * 0.5f, centerY + 80f, actionBtnW, actionBtnH);
-            activeUIRects.Add(menuBtnRect);
-            if (GUI.Button(menuBtnRect, "🏠  <b>MAIN MENU</b>", towerBtnStyle))
-            {
-                Time.timeScale = 1f;
-                UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
-            }
-        }
+        // 3. End Game transitions immediately to Scene GameResult via GameResultHook
 
         // 4. Pause Menu is rendered via unified medieval uGUI PauseMenuCanvas (toggled in TogglePause)
     }
