@@ -156,7 +156,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 430, y: -160}
-  m_SizeDelta: {x: 840, y: 320}
+  m_SizeDelta: {x: 850, y: 340}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &59807239
 MonoBehaviour:
@@ -309,7 +309,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 105}
+  m_AnchoredPosition: {x: 0, y: 115}
   m_SizeDelta: {x: 780, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &204048354
@@ -388,7 +388,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -35}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 800, y: 210}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &205995711
@@ -413,10 +413,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 19fa7151320be4c4d9181b4be5ccdd9c, type: 3}
-    m_FontSize: 38
+    m_FontSize: 36
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 0
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -424,15 +424,10 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'The Blue Kingdom is the last stronghold against
-
-    the Red Legion and
-    the Orc Warlord. As Royal
-
-    Commander, build towers, manage your gold and
-
-    survive
-    5 waves to protect the Castle.'
+  m_Text: The Blue Kingdom is the last stronghold against the Red Legion and the
+    Orc Warlord. When night falls, the invaders march faster to the Castle. As Royal
+    Commander, build towers, manage your gold and survive 5 waves on 5 battlefields,
+    ending with a final clash with the Orc Warlord.
 --- !u!222 &205995712
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -651,7 +646,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -430, y: 180}
-  m_SizeDelta: {x: 840, y: 320}
+  m_SizeDelta: {x: 850, y: 340}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &409487204
 MonoBehaviour:
@@ -725,7 +720,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 105}
+  m_AnchoredPosition: {x: 0, y: 115}
   m_SizeDelta: {x: 780, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &472976533
@@ -1076,7 +1071,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 105}
+  m_AnchoredPosition: {x: 0, y: 115}
   m_SizeDelta: {x: 780, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &674084959
@@ -1155,7 +1150,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -35}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 800, y: 210}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &873187788
@@ -1180,10 +1175,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 19fa7151320be4c4d9181b4be5ccdd9c, type: 3}
-    m_FontSize: 38
+    m_FontSize: 35
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 0
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -1191,15 +1186,20 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Arrow 50G | Poison 75G, slows 45%
+  m_Text: 'Arrow 50G: fast fire, long range
 
-    Fire 100G, burns | Sniper 300G,
-    boss killer
+    Poison 75G: slows enemies by 45%
 
-    Enemies: Warrior, Archer, Lancer, Monk
+    Fire
+    100G: heavy hit + burn damage
 
-    Wave 5: Boss Orc.
-    If it reaches you, you lose!'
+    Sniper 300G: map-wide range, 500 damage
+
+    Enemies:
+    Warrior, Archer (fast), Lancer, Monk (tank)
+
+    Wave 5: Orc Warlord, 10000 HP,
+    enrages below 40%. If it reaches the Castle, you lose instantly!'
 --- !u!222 &873187789
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1242,7 +1242,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 105}
+  m_AnchoredPosition: {x: 0, y: 115}
   m_SizeDelta: {x: 780, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &873723666
@@ -1324,7 +1324,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 430, y: 180}
-  m_SizeDelta: {x: 840, y: 320}
+  m_SizeDelta: {x: 850, y: 340}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &926008180
 MonoBehaviour:
@@ -1592,7 +1592,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -35}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 800, y: 210}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1608251517
@@ -1617,10 +1617,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 19fa7151320be4c4d9181b4be5ccdd9c, type: 3}
-    m_FontSize: 38
+    m_FontSize: 36
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 0
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -1628,15 +1628,10 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Defeated enemies give gold and score (Boss 500G).
-
-    Final score counts:
-    enemies defeated, boss bonus,
-
-    remaining Castle HP and leftover gold.
-
-    Clear
-    all 5 waves to win.'
+  m_Text: 'Enemies give 16G-35G each, the Boss gives 500G. Gold lets you build more
+    towers. Final score counts defeated enemies, boss bonus, remaining Castle HP
+    and leftover gold. Enemies per wave on Maps 1-5: 10/15/20/25/30. Clear all 5
+    waves to win. Castle HP 0 = defeat.'
 --- !u!222 &1608251518
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1777,7 +1772,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -430, y: -160}
-  m_SizeDelta: {x: 840, y: 320}
+  m_SizeDelta: {x: 850, y: 340}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1899581089
 MonoBehaviour:
@@ -1851,7 +1846,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -35}
+  m_AnchoredPosition: {x: 0, y: -30}
   m_SizeDelta: {x: 800, y: 210}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1981730309
@@ -1876,10 +1871,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 19fa7151320be4c4d9181b4be5ccdd9c, type: 3}
-    m_FontSize: 38
+    m_FontSize: 36
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 0
     m_MaxSize: 40
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -1887,15 +1882,10 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Start with 250 gold. The Castle has 15 HP.
-
-    Pick a tower on the HUD,
-    then left-click a green
-
-    tile to build. Right-click: cancel. ESC: pause.
-
-    At
-    night, enemies move 30% faster.'
+  m_Text: 'Start with 250 gold. The Castle has 15 HP. Pick a tower on the HUD, then
+    left-click a green tile to build. Red tile = blocked or too costly. Right-click:
+    cancel. ESC / PAUSE: pause the game. Speed buttons: 0.5x, 1x, 1.5x, 2x. Night:
+    view drops 80%, enemies run 30% faster.'
 --- !u!222 &1981730310
 CanvasRenderer:
   m_ObjectHideFlags: 0
