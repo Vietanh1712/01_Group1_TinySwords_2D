@@ -427,16 +427,6 @@ public class TowerPlacementUI : MonoBehaviour
             }
             curBtnX += speedBtnW + spacing;
 
-            // 1.5 TOP-RIGHT BACK BUTTON
-            float backW = 92f;
-            float backH = 32f;
-            Rect backRect = new Rect(Screen.width - backW - 12f, startY, backW, backH);
-            activeUIRects.Add(backRect);
-            if (GUI.Button(backRect, "⬅ <b>Back</b>", towerBtnStyle))
-            {
-                ReturnToPreviousScreen();
-            }
-
             // 2. ULTRA-SLIM 1-LINE MICRO TOOLTIP
             int activeInfoIndex = pm.HasSelectedTower ? pm.SelectedTowerIndex : hoveredTowerIndex;
             if (activeInfoIndex >= 0 && activeInfoIndex < pm.availableTowers.Count)
