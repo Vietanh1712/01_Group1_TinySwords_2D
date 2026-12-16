@@ -18,6 +18,7 @@ public class GridManager : MonoBehaviour
     [Header("Dynamic Obstacle Detection")]
     public Transform bridgesParent;
     public Transform castleTransform;
+    public Transform decorationsParent;
 
     private readonly List<GridTile> allTiles = new List<GridTile>();
 
@@ -221,29 +222,9 @@ public class GridManager : MonoBehaviour
             GameObject bridgesObj = GameObject.Find("Bridges");
             if (bridgesObj != null) bridgesParent = bridgesObj.transform;
         }
+        AddBoundsFromParent(bridgesParent, boundsList);
 
-        if (bridgesParent != null)
-        {
-            SpriteRenderer[] bridgeRenderers = bridgesParent.GetComponentsInChildren<SpriteRenderer>();
-            foreach (var sr in bridgeRenderers)
-            {
-                if (sr != null && sr.enabled && sr.gameObject.activeInHierarchy)
-                {
-                    boundsList.Add(sr.bounds);
-                }
-            }
-
-            Collider2D[] bridgeColliders = bridgesParent.GetComponentsInChildren<Collider2D>();
-            foreach (var col in bridgeColliders)
-            {
-                if (col != null && col.enabled && col.gameObject.activeInHierarchy)
-                {
-                    boundsList.Add(col.bounds);
-                }
-            }
-        }
-
-        // 2. Scan all objects in scene named "Bridge*" or tagged "Bridge" in case they are outside Bridges parent
+        // 2. Scan all objects in scene named "Bridge*", "Obstacle*", or decoration props
 #if UNITY_2023_1_OR_NEWER
         SpriteRenderer[] allRenderers = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
 #else
@@ -253,7 +234,8 @@ public class GridManager : MonoBehaviour
         {
             if (sr == null || !sr.enabled || !sr.gameObject.activeInHierarchy) continue;
             string objName = sr.gameObject.name.ToLower();
-            if (objName.Contains("bridge") || sr.gameObject.CompareTag("Bridge") || objName.Contains("obstacle"))
+            if (objName.Contains("bridge") || sr.gameObject.CompareTag("Bridge") || objName.Contains("obstacle") ||
+                objName.Contains("tree_") || objName.Contains("bush_") || objName.Contains("rock_") || objName.Contains("decor"))
             {
                 if (!boundsList.Contains(sr.bounds))
                 {
@@ -277,7 +259,38 @@ public class GridManager : MonoBehaviour
             if (castleCol != null) boundsList.Add(castleCol.bounds);
         }
 
+        // 4. Decorations parent GameObject (and all its children)
+        if (decorationsParent == null)
+        {
+            GameObject decorObj = GameObject.Find("Decorations");
+            if (decorObj != null) decorationsParent = decorObj.transform;
+        }
+        AddBoundsFromParent(decorationsParent, boundsList);
+
         return boundsList;
+    }
+
+    private static void AddBoundsFromParent(Transform parent, List<Bounds> boundsList)
+    {
+        if (parent == null) return;
+
+        SpriteRenderer[] renderers = parent.GetComponentsInChildren<SpriteRenderer>();
+        foreach (var sr in renderers)
+        {
+            if (sr != null && sr.enabled && sr.gameObject.activeInHierarchy)
+            {
+                boundsList.Add(sr.bounds);
+            }
+        }
+
+        Collider2D[] colliders = parent.GetComponentsInChildren<Collider2D>();
+        foreach (var col in colliders)
+        {
+            if (col != null && col.enabled && col.gameObject.activeInHierarchy)
+            {
+                boundsList.Add(col.bounds);
+            }
+        }
     }
 
     /// <summary>
