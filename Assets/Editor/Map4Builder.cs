@@ -10,9 +10,10 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Builds Level 4 / Scene 9 — Map 4 "Mê Cung Rắn".
-/// Snake path, 15 choke-point tower slots, 5 waves (25 enemies on waves 1–4, Boss Orc on wave 5).
+/// Snake path, 15 choke-point tower slots, 5 waves (25 enemies on waves 1–4, 3 Boss Orcs on wave 5).
 /// Does not modify shared gameplay scripts or other members' scenes.
 /// </summary>
+
 public static class Map4Builder
 {
     private const string ScenePath = "Assets/Scenes/Map 4.unity";
@@ -65,6 +66,7 @@ public static class Map4Builder
         CreateEnvironment(pathCells, towerSlots, litMat);
         CreateGrid(bridgesRoot, castle.transform);
         CreateSceneBadge();
+        CreatePauseHud();
 
         cam.aspect = 16f / 9f;
         string report = ValidateLayout(cam, pathCells, towerSlots, waypoints);
@@ -144,10 +146,10 @@ public static class Map4Builder
                     notes.AppendLine($"Wave {i + 1} count is {spawner.waves[i].enemyCount}, expected 25.");
                 }
             }
-            if (spawner.waves[4].enemyCount != 1)
+            if (spawner.waves[4].enemyCount != 3)
             {
                 ok = false;
-                notes.AppendLine("Wave 5 should spawn the single Boss Orc.");
+                notes.AppendLine("Wave 5 should spawn 3 Boss Orcs.");
             }
             notes.AppendLine($"Wave index {spawner.currentWaveIndex}, in progress {spawner.isWaveInProgress}.");
         }
@@ -348,7 +350,7 @@ public static class Map4Builder
             new WaveSpawner.WaveConfig { waveName = "Wave 2 - Cung Thủ Xuyên Mê Cung (Archers)", enemyPrefab = LoadPrefab("Assets/Prefabs/Enemy2.prefab"), enemyCount = 25, spawnInterval = 0.85f },
             new WaveSpawner.WaveConfig { waveName = "Wave 3 - Kỵ Sĩ Thiết Giáp (Lancers)", enemyPrefab = LoadPrefab("Assets/Prefabs/Enemy3.prefab"), enemyCount = 25, spawnInterval = 0.90f },
             new WaveSpawner.WaveConfig { waveName = "Wave 4 - Thầy Tu Hộ Vệ (Monks)", enemyPrefab = LoadPrefab("Assets/Prefabs/Enemy4.prefab"), enemyCount = 25, spawnInterval = 1.10f },
-            new WaveSpawner.WaveConfig { waveName = "Wave 5 - TRÙM CUỐI (ĐẠI TƯỚNG ORC)", enemyPrefab = LoadPrefab("Assets/Prefabs/Boss_Orc.prefab"), enemyCount = 1, spawnInterval = 1.0f }
+            new WaveSpawner.WaveConfig { waveName = "Wave 5 - TRÙM CUỐI (ĐẠI TƯỚNG ORC)", enemyPrefab = LoadPrefab("Assets/Prefabs/Boss_Orc_Map4.prefab"), enemyCount = 3, spawnInterval = 1.0f }
         };
     }
 
@@ -515,6 +517,24 @@ public static class Map4Builder
         }
     }
 
+    private static void CreatePauseHud()
+    {
+        var hudPrefab = LoadPrefab("Assets/Prefabs/UI/GameplayHUDCanvas.prefab");
+        if (hudPrefab == null) return;
+
+        var hudObj = (GameObject)PrefabUtility.InstantiatePrefab(hudPrefab);
+        hudObj.name = "GameplayHUDCanvas";
+
+        // Map 4 already has Canvas_SceneIdentifier. Drop the prefab badge so only Pause / Back / pause panel are added.
+        var badge = hudObj.transform.Find("SceneIdBadge");
+        if (badge != null)
+            Object.DestroyImmediate(badge.gameObject);
+
+        var overlay = hudObj.GetComponent<GameplayOverlayUI>();
+        if (overlay != null)
+            overlay.sceneIdLabel = null;
+    }
+
     private static string ValidateLayout(Camera cam, List<Vector2> pathCells, List<Vector2> towerSlots, Transform[] waypoints)
     {
         var report = new StringBuilder();
@@ -614,8 +634,8 @@ public static class Map4Builder
                     failures.Add($"Wave {i + 1} is not 25 valid enemies.");
             }
             report.AppendLine($"{spawner.waves[4].waveName}: x{spawner.waves[4].enemyCount}.");
-            if (spawner.waves[4].enemyCount != 1 || spawner.waves[4].enemyPrefab == null)
-                failures.Add("Wave 5 is not a single Boss Orc.");
+            if (spawner.waves[4].enemyCount != 3 || spawner.waves[4].enemyPrefab == null)
+                failures.Add("Wave 5 is not 3 Boss Orcs.");
             report.AppendLine($"Time between waves: {spawner.timeBetweenWaves:0.0}s. Starting gold 250, castle HP 15.");
         }
 
