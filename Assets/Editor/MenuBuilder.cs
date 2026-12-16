@@ -19,7 +19,7 @@ public static class MenuBuilder
 
     static Font font;
 
-    [MenuItem("Tools/Tao Menu UI V6")]
+    [MenuItem("Tools/Tao Menu UI V7")]
     static void Build()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -89,25 +89,33 @@ public static class MenuBuilder
     static void BuildLevelSelect()
     {
         var loader = NewScene(out var root);
-        var board = Box(root, "Board", "panel", 0, 0, 1720, 980);
-        Label(board, "SELECT YOUR BATTLEFIELD", 84, Gold, 0, 400, 1600, 110);
-        Card(board, loader, -540, "MAP 1", "Green Valley", "Winding valley", 10, "Map 1");
-        Card(board, loader, 0, "MAP 2", "Zigzag Path", "Twisting maze", 15, "Map 2");
-        Card(board, loader, 540, "MAP 3", "Fortress Siege", "Perimeter road", 20, "Map 3");
+        var board = Box(root, "Board", "panel", 0, 0, 1840, 980);
+        Label(board, "SELECT YOUR BATTLEFIELD", 84, Gold, 0, 400, 1700, 110);
+        // Ten, dia hinh, do kho (1-5). Map 4 va Map 5: sua lai cho khop voi map that cua nhom.
+        string[,] maps =
+        {
+            { "Green Valley", "Winding valley" },
+            { "Zigzag Path", "Twisting maze" },
+            { "Fortress Siege", "Perimeter road" },
+            { "Dark Forest", "Dense woodland" },
+            { "Final Stronghold", "Fortified citadel" },
+        };
+        for (int i = 0; i < 5; i++)
+            Card(board, loader, -700 + i * 350, "MAP " + (i + 1), maps[i, 0], maps[i, 1], i + 1, "Map " + (i + 1));
         LoadButton(board, loader, "BACK", "btn_wood", "MainMenu", 0, -400, 380, 100);
         Watermark(root, "LevelSelect");
         Save("LevelSelect");
     }
 
     static void Card(Transform parent, MenuSceneLoader loader, float x, string map, string title,
-                     string terrain, int enemies, string scene)
+                     string terrain, int difficulty, string scene)
     {
-        var card = Box(parent, map, "paper", x, 0, 500, 660);
-        Label(card, map, 80, Ink, 0, 250, 460, 90, false);
-        Label(card, title, 48, new Color32(150, 60, 40, 255), 0, 165, 470, 60, false);
-        Label(card, "Terrain:\n" + terrain + "\n\nWaves: 5 (" + enemies + " foes/wave)\n\nFinal boss:\nOrc Warlord",
-              38, Ink, 0, -35, 440, 320, false);
-        LoadButton(card, loader, "BATTLE", "btn_green", scene, 0, -250, 420, 100);
+        var card = Box(parent, map, "paper", x, 0, 330, 660);
+        Label(card, map, 72, Ink, 0, 250, 300, 80, false);
+        Label(card, title, 42, new Color32(150, 60, 40, 255), 0, 170, 310, 60, false);
+        Label(card, "Terrain:\n" + terrain + "\n\nDifficulty: " + difficulty + "/5\n\nWaves: 5\nBoss: Orc Warlord",
+              36, Ink, 0, -35, 300, 320, false);
+        LoadButton(card, loader, "BATTLE", "btn_green", scene, 0, -250, 280, 100);
     }
 
     static void BuildIntroduction()
