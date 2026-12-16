@@ -239,6 +239,16 @@ public class TowerPlacementUI : MonoBehaviour
                 curBtnX += 40f;
             }
 
+            // 1.5 TOP-RIGHT BACK BUTTON
+            float backW = 92f;
+            float backH = 32f;
+            Rect backRect = new Rect(Screen.width - backW - 12f, startY, backW, backH);
+            activeUIRects.Add(backRect);
+            if (GUI.Button(backRect, "⬅ <b>Back</b>", towerBtnStyle))
+            {
+                ReturnToPreviousScreen();
+            }
+
             // 2. ULTRA-SLIM 1-LINE MICRO TOOLTIP
             int activeInfoIndex = pm.HasSelectedTower ? pm.SelectedTowerIndex : hoveredTowerIndex;
             if (activeInfoIndex >= 0 && activeInfoIndex < pm.availableTowers.Count)
@@ -388,8 +398,7 @@ public class TowerPlacementUI : MonoBehaviour
             activeUIRects.Add(menuBtnRect);
             if (GUI.Button(menuBtnRect, "🏠  <b>MENU CHÍNH</b>", towerBtnStyle))
             {
-                Time.timeScale = 1f;
-                UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+                ReturnToPreviousScreen();
             }
         }
 
@@ -446,8 +455,7 @@ public class TowerPlacementUI : MonoBehaviour
             activeUIRects.Add(menuPauseRect);
             if (GUI.Button(menuPauseRect, "🏠  <b>VỀ MENU CHÍNH</b>", cancelBtnStyle))
             {
-                Time.timeScale = 1f;
-                UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+                ReturnToPreviousScreen();
             }
         }
     }
@@ -476,6 +484,33 @@ public class TowerPlacementUI : MonoBehaviour
     {
         isPaused = !isPaused;
         Time.timeScale = isPaused ? 0f : 1f;
+    }
+
+    public void ReturnToPreviousScreen()
+    {
+        Time.timeScale = 1f;
+        isPaused = false;
+
+        if (Application.CanStreamedLevelBeLoaded("MainMenu"))
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+            return;
+        }
+
+        int currentIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+        if (currentIndex > 0)
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(currentIndex - 1);
+            return;
+        }
+
+        if (Application.CanStreamedLevelBeLoaded("SampleScene"))
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("SampleScene");
+            return;
+        }
+
+        Debug.LogWarning("[TowerPlacementUI] Không tìm thấy scene 'MainMenu' hoặc scene trước đó trong Build Settings.");
     }
 
     private void InitStyles()
