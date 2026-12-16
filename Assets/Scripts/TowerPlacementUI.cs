@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.EventSystems;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -41,6 +42,7 @@ public class TowerPlacementUI : MonoBehaviour
 
     private int hoveredTowerIndex = -1;
     private bool isPaused = false;
+    public bool IsPaused => isPaused;
     private static readonly List<Rect> activeUIRects = new List<Rect>();
 
     private void Awake()
@@ -52,6 +54,9 @@ public class TowerPlacementUI : MonoBehaviour
 
     public static bool IsMouseOverAnyUI()
     {
+        if (Instance != null && Instance.isPaused) return true;
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return true;
+
         Vector2 mouseGuiPos = InputHelper.MouseGUIPosition;
 
         for (int i = 0; i < activeUIRects.Count; i++)
@@ -239,14 +244,17 @@ public class TowerPlacementUI : MonoBehaviour
                 curBtnX += 40f;
             }
 
-            // 1.5 TOP-RIGHT BACK BUTTON
-            float backW = 92f;
-            float backH = 32f;
-            Rect backRect = new Rect(Screen.width - backW - 12f, startY, backW, backH);
-            activeUIRects.Add(backRect);
-            if (GUI.Button(backRect, "⬅ <b>Back</b>", towerBtnStyle))
+            // 1.5 TOP-RIGHT BACK BUTTON (Fallback only when GameplayHUDCanvas is not present)
+            if (GameplayOverlayUI.Instance == null)
             {
-                ReturnToPreviousScreen();
+                float backW = 92f;
+                float backH = 32f;
+                Rect backRect = new Rect(Screen.width - backW - 12f, startY, backW, backH);
+                activeUIRects.Add(backRect);
+                if (GUI.Button(backRect, "⬅ <b>Back</b>", towerBtnStyle))
+                {
+                    ReturnToPreviousScreen();
+                }
             }
 
             // 2. ULTRA-SLIM 1-LINE MICRO TOOLTIP
@@ -402,8 +410,8 @@ public class TowerPlacementUI : MonoBehaviour
             }
         }
 
-        // 4. IN-GAME PAUSE MENU (ESC ONLY)
-        if (isPaused && gm != null && !gm.IsGameEnded)
+        // 4. IN-GAME PAUSE MENU (Fallback only when GameplayHUDCanvas is not present)
+        if (isPaused && gm != null && !gm.IsGameEnded && GameplayOverlayUI.Instance == null)
         {
             Rect fullScreenRect = new Rect(0, 0, Screen.width, Screen.height);
             activeUIRects.Add(fullScreenRect);
@@ -482,8 +490,19 @@ public class TowerPlacementUI : MonoBehaviour
 
     public void TogglePause()
     {
+        GameManager gm = GameManager.Instance;
+        if (gm != null && gm.IsGameEnded) return;
+
+        TowerPlacementManager pm = TowerPlacementManager.Instance;
+        if (pm != null && pm.HasSelectedTower) pm.DeselectTower();
+
         isPaused = !isPaused;
         Time.timeScale = isPaused ? 0f : 1f;
+
+        if (GameplayOverlayUI.Instance != null)
+        {
+            GameplayOverlayUI.Instance.SetPausePanelVisible(isPaused);
+        }
     }
 
     public void ReturnToPreviousScreen()
