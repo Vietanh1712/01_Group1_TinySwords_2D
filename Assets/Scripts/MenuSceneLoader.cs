@@ -10,6 +10,7 @@ public class MenuSceneLoader : MonoBehaviour
             Debug.LogWarning("Chua co scene '" + sceneName + "' trong Scene List.");
             return;
         }
+        Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName);
     }
 
