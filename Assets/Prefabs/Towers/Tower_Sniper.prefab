@@ -68,7 +68,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4982207292428616509
 SpriteRenderer:
-  serializedVersion: 3
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -125,7 +125,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
 --- !u!114 &6284372490517244619
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,10 +137,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88e8755ea313d004990865bbc762f692, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
-  towerName: "Th\xE1p Sniper"
+  towerName: Sniper Tower
   cost: 300
   attackRange: 15
-  fireRate: 0.2
+  fireRate: 0.5
   damage: 500
   shootSound: SniperTower
   placeSound: TowerPlace
