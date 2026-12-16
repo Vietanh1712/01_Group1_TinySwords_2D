@@ -32,7 +32,6 @@ public class CopyrightWatermarkUI : MonoBehaviour
     [SerializeField] private WatermarkCorner corner = WatermarkCorner.BottomRight;
     [SerializeField] private Vector2 margin = new Vector2(18f, 14f);
     [SerializeField, Range(10, 32)] private int fontSize = 16;
-    [SerializeField] private FontStyle fontStyle = FontStyle.Bold;
     [SerializeField] private int sortingOrder = 100;
 
     [Header("Theme Colors")]
@@ -226,7 +225,7 @@ public class CopyrightWatermarkUI : MonoBehaviour
 
             labelText.text = copyrightText;
             labelText.fontSize = fontSize;
-            labelText.fontStyle = fontStyle;
+            labelText.fontStyle = FontStyle.Bold;
             labelText.color = textColor;
             labelText.alignment = TextAnchor.MiddleLeft;
             labelText.horizontalOverflow = HorizontalWrapMode.Overflow;
